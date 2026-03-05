@@ -1,0 +1,105 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#0b1623;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+background:#08111b;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+.hero{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:80px 10%;
+}
+
+.hero-text h1{
+font-size:50px;
+}
+
+.hero-text h2{
+color:#ff6a3d;
+margin:10px 0;
+}
+
+.btn1{
+background:#ff6a3d;
+border:none;
+padding:10px 20px;
+color:white;
+margin-right:10px;
+cursor:pointer;
+}
+
+.btn2{
+background:transparent;
+border:1px solid white;
+padding:10px 20px;
+color:white;
+cursor:pointer;
+}
+
+.hero-img img{
+width:300px;
+border-radius:50%;
+}
+
+.about{
+text-align:center;
+padding:80px 10%;
+}
+
+.about-box{
+display:flex;
+justify-content:center;
+margin-top:30px;
+gap:30px;
+}
+
+.box{
+background:#111c2b;
+padding:30px;
+border-radius:10px;
+}
+
+.projects{
+padding:80px 10%;
+text-align:center;
+}
+
+.project-box{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:#111c2b;
+padding:40px;
+border-radius:10px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#08111b;
+}
