@@ -1,126 +1,72 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
-
 body{
-height:100vh;
-color:white;
-text-align:center;
-
-background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#ff00cc);
-background-size:400% 400%;
-animation:gradientMove 12s ease infinite;
+    background-color: red;
+}
+h2{
+    color: yellow;
+}body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
 }
 
-@keyframes gradientMove{
-0%{background-position:0% 50%;}
-50%{background-position:100% 50%;}
-100%{background-position:0% 50%;}
+header{
+    background:#1e293b;
+    padding:20px;
 }
 
 .container{
-width:90%;
-max-width:1200px;
-margin:auto;
-padding:50px 0;
-animation:fadeIn 1.5s ease;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:50px;
 }
 
-@keyframes fadeIn{
-from{
-opacity:0;
-transform:translateY(40px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
+.book{
+    width:200px;
+    height:300px;
+    perspective:1000px;
 }
 
-h1{
-font-size:48px;
-letter-spacing:2px;
+.flip{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:0.6s;
 }
 
-.name{
-font-size:30px;
-margin-top:5px;
-font-weight:600;
+.book:hover .flip{
+    transform:rotateY(180deg);
 }
 
-.subtitle{
-margin-top:5px;
-opacity:0.8;
-margin-bottom:40px;
+.front, .back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:10px;
+    overflow:hidden;
 }
 
-.video-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:25px;
+.front img{
+    width:100%;
+    height:100%;
 }
 
-.video-box{
-background: rgba(255,255,255,0.08);
-border-radius:20px;
-padding:15px;
-backdrop-filter: blur(12px);
-border:1px solid rgba(255,255,255,0.2);
-transition:0.35s;
+.back{
+    background:white;
+    color:black;
+    transform:rotateY(180deg);
+    padding:20px;
 }
 
-.video-box:hover{
-transform:translateY(-8px) scale(1.03);
-box-shadow:0 20px 40px rgba(0,0,0,0.4);
-}
-
-.video-box video{
-width:100%;
-height:170px;
-border-radius:12px;
-border:none;
-}
-
-.video-title{
-margin-top:10px;
-font-weight:600;
-}
-
-.price{
-color:#00ffd5;
-margin-top:3px;
-font-size:15px;
-}
-
-.contact{
-margin-top:70px;
-}
-
-.contact h2{
-margin-bottom:20px;
-}
-
-.btn{
-display:inline-block;
-margin:10px;
-padding:12px 28px;
-border-radius:40px;
-text-decoration:none;
-color:white;
-background:linear-gradient(45deg,#ff00cc,#3333ff);
-transition:0.3s;
-}
-
-.btn:hover{
-transform:scale(1.1);
-box-shadow:0 10px 25px rgba(0,0,0,0.5);
-}
-
-.footer{
-margin-top:40px;
-opacity:0.6;
-font-size:14px;
+button{
+    background:blue;
+    color:white;
+    padding:10px;
+    border:none;
+    margin-top:10px;
+    cursor:pointer;
 }
