@@ -1,247 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Online Book Store</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-body{
-    background:#f8fafc;
-    color:#0f172a;
-}
-
-/* Navbar */
-nav{
-    background:#2563eb;
-    padding:15px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-nav h1{
-    color:white;
-}
-
-nav ul{
-    list-style:none;
-    display:flex;
-    gap:20px;
-}
-
-nav ul li{
-    cursor:pointer;
-    color:white;
-}
-
-/* Hero Section */
-.hero{
-    height:300px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(#ffffff,#dbeafe);
-}
-
-.hero h2{
-    font-size:40px;
-    margin-bottom:10px;
-    color:#2563eb;
-}
-
-.hero p{
-    color:#475569;
-}
-
-/* Book Section */
-.container{
-    padding:40px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
-    gap:30px;
-}
-
-.book{
-    height:300px;
-    perspective:1000px;
-}
-
-.flip{
-    width:100%;
-    height:100%;
-    position:relative;
-    transform-style:preserve-3d;
-    transition:0.6s;
-}
-
-.book:hover .flip{
-    transform:rotateY(180deg);
-}
-
-.front, .back{
-    position:absolute;
-    width:100%;
-    height:100%;
-    backface-visibility:hidden;
-    border-radius:10px;
-    overflow:hidden;
-    box-shadow:0 4px 10px rgba(0,0,0,0.2);
-}
-
-.front img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.back{
-    background:white;
-    color:#0f172a;
-    transform:rotateY(180deg);
-    padding:20px;
-    text-align:center;
-}
-
-.back h3{
-    margin-bottom:10px;
-    color:#2563eb;
-}
-
-button{
-    margin-top:10px;
-    padding:10px 15px;
-    border:none;
-    background:#2563eb;
-    color:white;
-    cursor:pointer;
-    border-radius:5px;
-}
-
-button:hover{
-    background:#1d4ed8;
-}
-
-/* Footer */
-footer{
-    background:#2563eb;
-    text-align:center;
-    padding:20px;
-    margin-top:30px;
-    color:white;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Sample</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- Navbar -->
-<nav>
-    <h1>BookStore</h1>
-    <ul>
-        <li>Home</li>
-        <li>Books</li>
-        <li>About</li>
-        <li>Contact</li>
-    </ul>
-</nav>
+<!-- Header -->
+<header>
+    <div class="logo">Amazon Clone</div>
+    <input type="text" placeholder="Search products">
+    <button>Search</button>
+</header>
 
-<!-- Hero -->
-<div class="hero">
-    <h2>Online Book Ecommerce</h2>
-    <p>Buy Programming, DBMS, Python and Web Books</p>
-</div>
+<!-- Banner -->
+<section class="banner">
+    <h1>Welcome to Amazon Sample Website</h1>
+</section>
 
-<!-- Books -->
-<div class="container">
+<!-- Products -->
+<section class="products">
 
-    <!-- 26 Books -->
-    
-    <div class="book"><div class="flip"><div class="front"><img src="https://picsum.photos/200/300?1" /></div><div class="back"><h3>HTML CSS Book</h3><p>Price ₹299</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="https://picsum.photos/200/300?2" /></div><div class="back"><h3>Python Book</h3><p>Price ₹399</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="https://picsum.photos/200/300?3" /></div><div class="back"><h3>DBMS Book</h3><p>Price ₹350</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="https://picsum.photos/200/300?4" /></div><div class="back"><h3>Java Book</h3><p>Price ₹420</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <!-- 22 More Books -->
-    
-    <div class="book"><div class="flip"><div class="front"><img src="book1.jpg" /></div><div class="back"><h3>C Programming</h3><p>Price ₹250</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book2.jpg" /></div><div class="back"><h3>C++ Book</h3><p>Price ₹300</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book3.jpg" /></div><div class="back"><h3>JavaScript</h3><p>Price ₹350</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book4.jpg" /></div><div class="back"><h3>React Book</h3><p>Price ₹450</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book5.jpg" /></div><div class="back"><h3>NodeJS</h3><p>Price ₹380</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book6.jpg" /></div><div class="back"><h3>MongoDB</h3><p>Price ₹360</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book7.jpg" /></div><div class="back"><h3>Operating System</h3><p>Price ₹400</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book8.jpg" /></div><div class="back"><h3>Computer Network</h3><p>Price ₹390</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book9.jpg" /></div><div class="back"><h3>Data Structure</h3><p>Price ₹410</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book10.jpg" /></div><div class="back"><h3>Compiler Design</h3><p>Price ₹420</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book11.jpg" /></div><div class="back"><h3>Software Engg</h3><p>Price ₹350</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book13.jpg" /></div><div class="back"><h3>Machine Learning</h3><p>Price ₹500</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book14.jpg" /></div><div class="back"><h3>AI Book</h3><p>Price ₹520</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book15.jpg" /></div><div class="back"><h3>Cloud Computing</h3><p>Price ₹430</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book16.jpg" /></div><div class="back"><h3>Cyber Security</h3><p>Price ₹480</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book17.jpg" /></div><div class="back"><h3>Android Dev</h3><p>Price ₹370</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book18.jpg" /></div><div class="back"><h3>PHP Book</h3><p>Price ₹300</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book19.jpg" /></div><div class="back"><h3>Laravel</h3><p>Price ₹340</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book20.jpg" /></div><div class="back"><h3>Bootstrap</h3><p>Price ₹260</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book21.jpg" /></div><div class="back"><h3>jQuery</h3><p>Price ₹240</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book22.jpg" /></div><div class="back"><h3>SQL Book</h3><p>Price ₹280</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-    <div class="book"><div class="flip"><div class="front"><img src="book.23.jpg" /></div><div class="back"><h3>Project Guide</h3><p>Price ₹200</p><button>Buy Now</button><button onclick="openPDF()">Read Book</button></div></div></div>
-
-</div>
-
-<!-- Flipbook PDF Viewer Modal -->
-<div id="pdfModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;">
-    <div style="width:80%; height:80%; background:white; padding:10px; border-radius:10px; position:relative;">
-        <button onclick="closePDF()" style="position:absolute; right:10px; top:10px; background:red; color:white; border:none; padding:5px 10px;">Close</button>
-        <iframe src="sample.pdf" width="100%" height="100%"></iframe>
+    <div class="card">
+        <img src="book6.jpg">
+        <h3>Book</h3>
+        <p>₹299</p>
+        <button>Add to Cart</button>
     </div>
-</div>
 
-<script>
-function openPDF(){
-    document.getElementById("pdfModal").style.display="flex";
-}
+    <div class="card">
+        <img src="mobile1.jpg">
+        <h3>Mobile</h3>
+        <p>₹10,999</p>
+        <button>Add to Cart</button>
+    </div>
 
-function closePDF(){
-    document.getElementById("pdfModal").style.display="none";
-}
-</script>
+    <div class="card">
+        <img src="laptop.jpg">
+        <h3>Laptop</h3>
+        <p>₹45,000</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="head1.jpg">
+        <h3>Headphone</h3>
+        <p>₹999</p>
+        <button>Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="rusina.jpg">
+        <h4>girl</h4>
+        <p>₹6000</p>
+        <button>Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="drees.jpg">
+        <h3>cloth</h3>
+        <p>₹1001</p>
+        <button>Add to Cart</button>
+    </div>
+<div class="card">
+        <img src="food1.jpg">
+        <h3>bhojan</h3>
+        <p>₹999</p>
+        <button>Add to Cart</button>
+    </div>
+<div class="card">
+        <img src="pen.jpg">
+        <h3>pen</h3>
+        <p>₹999</p>
+        <button>Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="full.jpg">
+        <h3>full</h3>
+        <p>₹999</p>
+        <button>Add to Cart</button>
+    </div>
+
+
+
+
+</section>
 
 <!-- Footer -->
 <footer>
-    <p>© 2026 Online Book Store | All Rights Reserved</p>
+    <p>© 2026 Amazon Sample Website</p>
 </footer>
 
 </body>
